@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informatik AKL – Lernplan Klasse 7</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f0;color:#1a1a1a;min-height:100vh}
+.page{max-width:720px;margin:0 auto;padding:2rem 1rem 4rem}
+.header{text-align:center;margin-bottom:2rem;padding:2rem 1rem;background:#fff;border-radius:16px;border:1px solid #e5e5e0}
+.header h1{font-size:24px;font-weight:600;color:#1a1a1a;margin-bottom:6px}
+.header p{font-size:14px;color:#666;margin-bottom:1.25rem}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.cd-box{background:#f0f4ff;border:1px solid #c7d4f0;border-radius:10px;padding:10px 18px;text-align:center;min-width:70px}
+.cd-num{font-size:24px;font-weight:600;color:#2251cc}
+.cd-label{font-size:11px;color:#666;margin-top:2px}
+.progress-wrap{margin-top:1.25rem}
+.progress-bar{background:#e8e8e3;border-radius:8px;height:8px;overflow:hidden}
+.progress-fill{height:100%;background:#1d9e75;border-radius:8px;transition:width .4s ease;width:0%}
+.progress-text{font-size:12px;color:#888;text-align:right;margin-top:4px}
+.tabs{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.tab-btn{padding:8px 15px;font-size:13px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#555;cursor:pointer;transition:all .15s;font-weight:400}
+.tab-btn.active{background:#e8f0fe;border-color:#4285f4;color:#1a56db;font-weight:500}
+.tab-btn:hover:not(.active){background:#f5f5f0}
+.section{display:none}
+.section.active{display:block}
+.card{background:#fff;border:1px solid #e5e5e0;border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.card h2{font-size:16px;font-weight:600;color:#1a1a1a;margin-bottom:.75rem}
+.card p,.card li{font-size:14px;line-height:1.75;color:#333}
+.card ul,.card ol{padding-left:1.4rem}
+.card li{margin-bottom:5px}
+.hl-box{background:#e8f0fe;border-left:3px solid #4285f4;border-radius:0 8px 8px 0;padding:10px 14px;margin:.75rem 0;font-size:14px;color:#1a56db}
+.ok-box{background:#e8f5e9;border-left:3px solid #2e7d32;border-radius:0 8px 8px 0;padding:10px 14px;margin:.75rem 0;font-size:14px;color:#1b5e20}
+.warn-box{background:#fff8e1;border-left:3px solid #f9a825;border-radius:0 8px 8px 0;padding:10px 14px;margin:.75rem 0;font-size:14px;color:#6d4c00}
+.strukt{border:2px solid #4285f4;border-radius:6px;overflow:hidden;margin:.75rem 0;font-size:13px;width:100%}
+.strukt .sr-head{background:#c7d4f0;color:#0d2b6e;padding:7px 14px;font-weight:600;text-align:center}
+.strukt .sr{border-top:1px solid #a0b4e0;padding:6px 14px;color:#1a1a1a;background:#fff}
+.strukt .sr.in{padding-left:30px;background:#f0f4ff}
+.if-wrap{display:flex;gap:0;margin:.75rem 0;font-size:13px;border:2px solid #4285f4;border-radius:6px;overflow:hidden}
+.if-cond{background:#c7d4f0;padding:10px 14px;text-align:center;font-weight:600;color:#0d2b6e;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);min-width:44px;font-size:12px}
+.if-right{flex:1;border-left:2px solid #4285f4}
+.if-head{display:flex;border-bottom:1px solid #a0b4e0;background:#e8f0fe}
+.if-head div{flex:1;padding:5px 10px;text-align:center;font-size:12px;color:#1a56db;font-weight:600;border-right:1px solid #a0b4e0}
+.if-head div:last-child{border-right:none}
+.if-body{display:flex}
+.if-body div{flex:1;padding:8px 12px;font-size:13px;color:#1a1a1a;border-right:1px solid #e0e8f8;background:#fff;line-height:1.6}
+.if-body div:last-child{border-right:none}
+.aufgabe{border:1px solid #e5e5e0;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;background:#fff}
+.aufgabe-nr{font-size:11px;font-weight:600;color:#4285f4;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.aufgabe p{font-size:14px;line-height:1.65;color:#333;margin-bottom:8px}
+.sol-btn{font-size:12px;padding:6px 14px;border:1px solid #4285f4;border-radius:8px;background:transparent;color:#1a56db;cursor:pointer;transition:background .15s;font-family:inherit}
+.sol-btn:hover{background:#e8f0fe}
+.loesung{display:none;margin-top:10px;background:#e8f5e9;border-radius:8px;padding:10px 14px;font-size:13px;color:#1b5e20;line-height:1.7}
+.loesung.show{display:block}
+.quiz-q{border:1px solid #e5e5e0;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;background:#fff}
+.quiz-q p.frage{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:10px;line-height:1.5}
+.qopt{display:block;padding:8px 14px;margin-bottom:6px;border:1px solid #ddd;border-radius:8px;font-size:13px;cursor:pointer;background:#fff;color:#333;width:100%;text-align:left;transition:all .15s;font-family:inherit}
+.qopt:hover:not([disabled]){background:#f5f5f0;border-color:#aaa}
+.qopt.correct{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20;font-weight:500}
+.qopt.wrong{background:#fce4e4;border-color:#c62828;color:#7f1515}
+.quiz-fb{font-size:13px;margin-top:8px;padding:9px 13px;border-radius:8px;display:none;line-height:1.6}
+.quiz-fb.show{display:block}
+.quiz-fb.ok{background:#e8f5e9;color:#1b5e20}
+.quiz-fb.nok{background:#fce4e4;color:#7f1515}
+.score-box{text-align:center;padding:1.5rem;background:#f0f4ff;border-radius:14px;margin-bottom:1.25rem;border:1px solid #c7d4f0}
+.score-big{font-size:40px;font-weight:700;color:#2251cc}
+.checkitem{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f0f0eb;font-size:14px;cursor:pointer;color:#333}
+.checkitem:last-child{border-bottom:none}
+.checkitem input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:#1d9e75;margin-top:2px;flex-shrink:0}
+.checkitem.done label{text-decoration:line-through;color:#aaa}
+.day-badge{background:#ede7f6;color:#4527a0;border-radius:8px;font-size:11px;padding:4px 12px;font-weight:600;margin-bottom:8px;margin-top:12px;display:inline-block;letter-spacing:.03em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:.75rem}
+.mini-card{border-radius:10px;padding:10px 14px}
+.badge{display:inline-block;font-size:11px;padding:3px 11px;border-radius:99px;font-weight:600;margin-bottom:6px}
+.reset-btn{margin-top:12px;font-size:12px;padding:6px 16px;border:1px solid #ccc;border-radius:8px;background:transparent;color:#666;cursor:pointer;font-family:inherit}
+.reset-btn:hover{background:#f5f5f0}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.75rem}
+@media(max-width:500px){.grid2,.compare-grid{grid-template-columns:1fr}.if-cond{writing-mode:horizontal-tb;transform:none;min-width:auto;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <h1>Informatik AKL Lernplan</h1>
+  <p>Klasse 7 Gymnasium Bayern &middot; Strukturogramme &amp; Ablaufsteuerung</p>
+  <div class="countdown">
+    <div class="cd-box"><div class="cd-num" id="cd-days">-</div><div class="cd-label">Tage</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-hours">-</div><div class="cd-label">Stunden</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-mins">-</div><div class="cd-label">Minuten</div></div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="progress-text" id="prog-text">0 von 10 Themen abgehakt</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('plan',this)">Lernplan</button>
+  <button class="tab-btn" onclick="showTab('begriffe',this)">Begriffe</button>
+  <button class="tab-btn" onclick="showTab('zusammenfassung',this)">Zusammenfassung</button>
+  <button class="tab-btn" onclick="showTab('aufgaben',this)">Aufgaben</button>
+  <button class="tab-btn" onclick="showTab('quiz',this)">Quiz</button>
+</div>
+
+<!-- LERNPLAN -->
+<div id="tab-plan" class="section active">
+  <div class="card">
+    <h2>Dein 4-Tage-Plan</h2>
+    <p style="font-size:13px;color:#888;margin-bottom:.75rem">Hake ab was du schon kannst - der Fortschrittsbalken oben wird aktualisiert!</p>
+    <span class="day-badge" style="margin-top:0">Heute - 25. Juni</span>
+    <div class="checkitem" id="ci-0"><input type="checkbox" id="c0" onchange="updateProg()"><label for="c0">Ich weiss, was eine <strong>Anweisung</strong> ist (und dass sie eindeutig sein muss)</label></div>
+    <div class="checkitem" id="ci-1"><input type="checkbox" id="c1" onchange="updateProg()"><label for="c1">Ich verstehe, was eine <strong>Sequenz</strong> ist</label></div>
+    <div class="checkitem" id="ci-2"><input type="checkbox" id="c2" onchange="updateProg()"><label for="c2">Ich kann ein <strong>Struktogramm einer Sequenz</strong> lesen und zeichnen</label></div>
+    <span class="day-badge">26. Juni</span>
+    <div class="checkitem" id="ci-3"><input type="checkbox" id="c3" onchange="updateProg()"><label for="c3">Ich verstehe <strong>Wiederholung mit fester Anzahl</strong></label></div>
+    <div class="checkitem" id="ci-4"><input type="checkbox" id="c4" onchange="updateProg()"><label for="c4">Ich kann das Struktogramm fur <strong>feste Wiederholung</strong> zeichnen</label></div>
+    <span class="day-badge">27. Juni</span>
+    <div class="checkitem" id="ci-5"><input type="checkbox" id="c5" onchange="updateProg()"><label for="c5">Ich verstehe <strong>bedingte Wiederholung</strong> (wiederhole bis ...)</label></div>
+    <div class="checkitem" id="ci-6"><input type="checkbox" id="c6" onchange="updateProg()"><label for="c6">Ich verstehe <strong>bedingte Anweisung</strong> (wenn ... dann ... sonst)</label></div>
+    <span class="day-badge">28. Juni - Generalprobe</span>
+    <div class="checkitem" id="ci-7"><input type="checkbox" id="c7" onchange="updateProg()"><label for="c7">Alle Aufgaben im Aufgaben-Tab geloest</label></div>
+    <div class="checkitem" id="ci-8"><input type="checkbox" id="c8" onchange="updateProg()"><label for="c8">Quiz mindestens 7 von 10 richtig</label></div>
+    <div class="checkitem" id="ci-9"><input type="checkbox" id="c9" onchange="updateProg()"><label for="c9">Ich kann alle 4 Struktogramm-Typen aus dem Gedachtnis zeichnen</label></div>
+  </div>
+  <div class="card">
+    <h2>Was kommt im AKL dran?</h2>
+    <div class="hl-box">Nach deinen Notizen sind genau diese 4 Themen pruefungsrelevant:</div>
+    <ul style="margin-top:.5rem">
+      <li><strong>Bedingte Anweisungen</strong> - wenn / dann / sonst</li>
+      <li><strong>Bedingte Wiederholungen</strong> - wiederhole bis ...</li>
+      <li><strong>Wiederholung mit fester Anzahl</strong> - wiederhole N mal</li>
+      <li><strong>Struktogramme zeichnen und lesen</strong></li>
+    </ul>
+    <div class="ok-box" style="margin-top:.75rem">Tipp: Lerne die Unterschiede der 4 Typen auswendig - das ist die haufigste Frage!</div>
+  </div>
+</div>
+
+<!-- BEGRIFFE -->
+<div id="tab-begriffe" class="section">
+  <div class="card">
+    <h2>Anweisung</h2>
+    <p>Eine <strong>Anweisung</strong> ist ein einzelner Befehl, den ein Computer oder Roboter ausfuhrt. Sie muss <strong>eindeutig</strong> sein - der Computer darf nicht raten mussen!</p>
+    <div class="ok-box">Eindeutig: "Gehe 10 Schritte vorwarts" oder "Drehe 90 Grad nach rechts"</div>
+    <div class="warn-box">Nicht eindeutig: "Mach irgendwas" oder "Geh ein bisschen" - das versteht kein Computer!</div>
+  </div>
+  <div class="card">
+    <h2>Sequenz</h2>
+    <p>Eine <strong>Sequenz</strong> ist eine Reihe von Anweisungen, die <strong>nacheinander</strong> ausgefuhrt werden - eine nach der anderen, von oben nach unten.</p>
+    <div class="ok-box">Stell dir Kuchen backen vor: erst Mehl, dann Eier, dann Milch - das ist eine Sequenz!</div>
+    <p style="margin-top:.5rem">Im Struktogramm: einfach Kastchen untereinander, kein Rahmen drum herum.</p>
+    <div class="strukt">
+      <div class="sr-head">Struktogramm - Sequenz</div>
+      <div class="sr">Schalte Stift ein</div>
+      <div class="sr">Drehe 90 Grad im Uhrzeigersinn</div>
+      <div class="sr">Gehe 30 Schritte</div>
+      <div class="sr">Drehe 90 Grad im Gegenuhrzeigersinn</div>
+      <div class="sr">Gehe 20 Schritte</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Wiederholung mit fester Anzahl</h2>
+    <p>Wenn man <strong>vorher weiss, wie oft</strong> etwas wiederholt werden soll, nennt man das eine <strong>Wiederholung mit fester Anzahl</strong>.</p>
+    <div class="ok-box">Beispiel: "Mach das genau 10 Mal" - du kennst die Zahl schon vorher!</div>
+    <p style="margin-top:.5rem">Im Struktogramm: ein grosser Rahmen mit "wiederhole X mal" als Uberschrift, darunter eingerlickt die Anweisungen (der Rumpf).</p>
+    <div class="strukt">
+      <div class="sr-head">wiederhole 10 mal</div>
+      <div class="sr in">Schalte Stift ein</div>
+      <div class="sr in">Drehe 90 Grad im Uhrzeigersinn</div>
+      <div class="sr in">Gehe 30 Schritte</div>
+      <div class="sr in">Drehe 90 Grad im Gegenuhrzeigersinn</div>
+      <div class="sr in">Gehe 10 Schritte</div>
+    </div>
+    <p style="font-size:13px;color:#888;margin-top:4px">Die eingeruckten Zeilen = der <strong>Rumpf</strong> (das, was wiederholt wird)</p>
+  </div>
+  <div class="card">
+    <h2>Bedingte Wiederholung</h2>
+    <p>Wenn man <strong>nicht weiss, wie oft</strong> wiederholt wird, aber es so lange laufen soll <strong>bis</strong> etwas passiert - dann ist das eine <strong>bedingte Wiederholung</strong>.</p>
+    <div class="ok-box">Beispiel: "Gehe vorwarts, bis du eine Wand beruhrst." Du weisst nicht wie viele Schritte - es endet erst wenn die Bedingung erfullt ist!</div>
+    <div class="strukt">
+      <div class="sr-head">wiederhole bis Mauer beruhrt wird</div>
+      <div class="sr in">Gehe 10 Schritte</div>
+    </div>
+    <div class="warn-box">Merke: Der Unterschied zur festen Wiederholung ist: <strong>Du kennst die Anzahl NICHT vorher!</strong></div>
+  </div>
+  <div class="card">
+    <h2>Bedingte Anweisung</h2>
+    <p>Eine <strong>bedingte Anweisung</strong> ist ein "Wenn - dann - sonst". Je nach Bedingung wird eine von zwei Sequenzen ausgefuhrt.</p>
+    <div class="ok-box">Ampel grun? Gehe los. Sonst - Warte. Das ist eine bedingte Anweisung!</div>
+    <div class="if-wrap" style="margin-top:.75rem">
+      <div class="if-cond">Katze beruhrt Ball?</div>
+      <div class="if-right">
+        <div class="if-head"><div>Ja</div><div>Nein</div></div>
+        <div class="if-body">
+          <div>Sage "Toll!"<br>Warte 1 Sek.<br>Stoppe alles</div>
+          <div>Gehe 10er Schritt</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#888;margin-top:8px">Im Struktogramm: die Bedingung steht oben, links = Ja-Zweig, rechts = Nein-Zweig. Danach treffen sich beide Wege wieder.</p>
+  </div>
+  <div class="card">
+    <h2>Struktogramm</h2>
+    <p>Ein <strong>Struktogramm</strong> ist eine grafische Darstellung eines Ablaufplans. Es zeigt, welche Anweisungen in welcher Reihenfolge ausgefuhrt werden.</p>
+    <ul style="margin-top:.5rem">
+      <li>Anweisungen - Rechtecke untereinander</li>
+      <li>Wiederholungen - ausserer Rahmen mit Beschriftung oben</li>
+      <li>Bedingte Anweisung - Uberschrift + Ja/Nein-Spalten</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ZUSAMMENFASSUNG -->
+<div id="tab-zusammenfassung" class="section">
+  <div class="card">
+    <h2>Kapitel 3 - Gesamtubersicht</h2>
+    <p>Hard- und Softwaresysteme werden durch <strong>Anweisungen</strong> gesteuert. Diese mussen immer <strong>eindeutig</strong> sein.</p>
+    <div class="grid2" style="margin-top:.75rem">
+      <div class="mini-card" style="background:#e8f0fe">
+        <div style="font-size:11px;font-weight:600;color:#1a56db;margin-bottom:4px">3.1</div>
+        <div style="font-size:13px;font-weight:600;color:#0d2b6e">Sequenz</div>
+        <div style="font-size:12px;color:#1a56db">Anweisungen nacheinander</div>
+      </div>
+      <div class="mini-card" style="background:#e8f5e9">
+        <div style="font-size:11px;font-weight:600;color:#2e7d32;margin-bottom:4px">3.2</div>
+        <div style="font-size:13px;font-weight:600;color:#1b5e20">Wiederholung (fest)</div>
+        <div style="font-size:12px;color:#2e7d32">Bekannte Anzahl</div>
+      </div>
+      <div class="mini-card" style="background:#fff8e1">
+        <div style="font-size:11px;font-weight:600;color:#f57f17;margin-bottom:4px">3.3</div>
+        <div style="font-size:13px;font-weight:600;color:#6d4c00">Bedingte Wiederholung</div>
+        <div style="font-size:12px;color:#f57f17">Unbekannte Anzahl</div>
+      </div>
+      <div class="mini-card" style="background:#ede7f6">
+        <div style="font-size:11px;font-weight:600;color:#6a1b9a;margin-bottom:4px">3.4</div>
+        <div style="font-size:13px;font-weight:600;color:#4527a0">Bedingte Anweisung</div>
+        <div style="font-size:12px;color:#6a1b9a">Wenn / Dann / Sonst</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>3.1 Sequenz</h2>
+    <p>Anweisungen werden <strong>eine nach der anderen</strong> abgearbeitet. Die Reihenfolge ist fest und unveranderlich.</p>
+    <div class="hl-box">Schlusselwort: <strong>nacheinander, der Reihe nach</strong></div>
+    <p>Struktogramm: Einfache Kastchen untereinander, von oben nach unten lesen.</p>
+  </div>
+  <div class="card">
+    <h2>3.2 Wiederholung mit fester Anzahl</h2>
+    <p>Man weiss <strong>vorher</strong>, wie oft die Anweisungen wiederholt werden. Zum Beispiel "10 Mal".</p>
+    <div class="hl-box">Schlusselwort: <strong>"wiederhole N mal"</strong> - N ist immer eine feste Zahl!</div>
+    <div class="strukt">
+      <div class="sr-head">wiederhole 10 mal</div>
+      <div class="sr in">Anweisung 1</div>
+      <div class="sr in">Anweisung 2</div>
+      <div class="sr in">Anweisung 3</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>3.3 Bedingte Wiederholung</h2>
+    <p>Man weiss <strong>nicht vorher</strong>, wie oft wiederholt wird. Es lauft so lange, <strong>bis</strong> eine Bedingung erfullt ist.</p>
+    <div class="hl-box">Schlusselwort: <strong>"wiederhole BIS ..."</strong> - die Bedingung steht oben!</div>
+    <div class="strukt">
+      <div class="sr-head">wiederhole bis [Bedingung erfullt]</div>
+      <div class="sr in">Anweisung 1</div>
+    </div>
+    <div class="warn-box">Merkhilfe: <strong>Feste Anzahl = ich weiss vorher wie oft. Bedingte = ich weiss es NICHT!</strong></div>
+  </div>
+  <div class="card">
+    <h2>3.4 Bedingte Anweisung</h2>
+    <p>Je nachdem ob eine <strong>Bedingung wahr oder falsch</strong> ist, werden unterschiedliche Anweisungen ausgefuhrt.</p>
+    <div class="hl-box">Schlusselwort: <strong>"wenn ... dann ... sonst"</strong></div>
+    <ul style="margin:.5rem 0">
+      <li>Bedingung wahr - <strong>Ja-Zweig</strong> (links) wird ausgefuhrt</li>
+      <li>Bedingung falsch - <strong>Nein-Zweig</strong> (rechts) wird ausgefuhrt</li>
+      <li>Danach treffen sich beide Wege wieder</li>
+    </ul>
+    <div class="if-wrap" style="margin-top:.75rem">
+      <div class="if-cond">Kugel vor mir?</div>
+      <div class="if-right">
+        <div class="if-head"><div>Ja</div><div>Nein</div></div>
+        <div class="if-body">
+          <div>Sage "Hallo!"<br>Stoppe</div>
+          <div>Fahre 10 Schritte weiter</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Vergleich: Wiederholungen</h2>
+    <div class="compare-grid">
+      <div>
+        <span class="badge" style="background:#e8f5e9;color:#1b5e20">Feste Anzahl (3.2)</span>
+        <ul style="font-size:13px">
+          <li>Anzahl ist <strong>bekannt</strong> vorher</li>
+          <li>"wiederhole 10 mal"</li>
+          <li>Zahler lauft von 1 bis N</li>
+          <li>Beispiel: 10x ein Quadrat zeichnen</li>
+        </ul>
+      </div>
+      <div>
+        <span class="badge" style="background:#fff8e1;color:#6d4c00">Bedingte Wiederholung (3.3)</span>
+        <ul style="font-size:13px">
+          <li>Anzahl ist <strong>unbekannt</strong> vorher</li>
+          <li>"wiederhole bis ..."</li>
+          <li>Bedingung wird jedes Mal gepruft</li>
+          <li>Beispiel: laufen bis Wand beruhrt</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUFGABEN -->
+<div id="tab-aufgaben" class="section">
+  <div class="aufgabe">
+    <div class="aufgabe-nr">Aufgabe 1 - Sequenz</div>
+    <p>Ein Roboter soll: Stift einschalten - 20 Schritte gehen - 90 Grad nach rechts drehen - 20 Schritte gehen - Stift ausschalten.</p>
+    <p>Zeichne das passende Struktogramm. Welcher Ablauftyp ist das und warum?</p>
+    <button class="sol-btn" onclick="toggleSol(this)">Losung zeigen</button>
+    <div class="loesung">
+      Typ: Sequenz - alle Anweisungen werden nacheinander ausgefuhrt, keine Wiederholung, keine Verzweigung.<br><br>
+      Struktogramm (5 Kastchen untereinander):<br>
+      [Schalte Stift ein]<br>
+      [Gehe 20 Schritte]<br>
+      [Drehe 90 Grad nach rechts]<br>
+      [Gehe 20 Schritte]<br>
+      [Schalte Stift aus]<br><br>
+      Kein Rahmen drum herum - einfach untereinander!
+    </div>
+  </div>
+  <div class="aufgabe">
+    <div class="aufgabe-nr">Aufgabe 2 - Wiederholung mit fester Anzahl</div>
+    <p>Ein Roboter soll ein Quadrat zeichnen. Er muss genau <strong>4 Mal</strong> hintereinander: 30 Schritte gehen, dann 90 Grad drehen.</p>
+    <p>Zeichne das Struktogramm. Was macht diesen Ablauftyp besonders?</p>
+    <button class="sol-btn" onclick="toggleSol(this)">Losung zeigen</button>
+    <div class="loesung">
+      Typ: Wiederholung mit fester Anzahl - die Zahl 4 ist vorher bekannt!<br><br>
+      Struktogramm:<br>
+      --- wiederhole 4 mal ---<br>
+      | Gehe 30 Schritte |<br>
+      | Drehe 90 Grad im Uhrzeigersinn |<br>
+      -------------------------<br><br>
+      Besonders: Die Anzahl (4) steht als Uberschrift. Der Rumpf (die eingeruckten Zeilen) wird genau 4 Mal ausgefuhrt.
+    </div>
+  </div>
+  <div class="aufgabe">
+    <div class="aufgabe-nr">Aufgabe 3 - Bedingte Wiederholung</div>
+    <p>In einer Kiste sind viele Bausteine (du weisst nicht wie viele). Du nimmst immer einen Baustein heraus, bis die Kiste leer ist.</p>
+    <p>Zeichne das Struktogramm. Warum ist das eine bedingte und KEINE feste Wiederholung?</p>
+    <button class="sol-btn" onclick="toggleSol(this)">Losung zeigen</button>
+    <div class="loesung">
+      Typ: Bedingte Wiederholung<br><br>
+      Struktogramm:<br>
+      --- wiederhole bis Kiste leer ---<br>
+      | Baustein nehmen |<br>
+      --------------------------------<br><br>
+      Warum bedingt? Weil du NICHT weisst, wie viele Bausteine drin sind! Die genaue Anzahl ist unbekannt. Es geht so lange weiter, bis die Bedingung "Kiste leer" erfullt ist.
+    </div>
+  </div>
+  <div class="aufgabe">
+    <div class="aufgabe-nr">Aufgabe 4 - Bedingte Anweisung</div>
+    <p>Ein Roboter fahrt. Wenn eine Kugel vor ihm liegt - Sage "Hallo!" und stoppe. Wenn keine Kugel da ist - Fahre 10 Schritte weiter.</p>
+    <p>Zeichne das Struktogramm. Was ist der Ja- und was ist der Nein-Zweig?</p>
+    <button class="sol-btn" onclick="toggleSol(this)">Losung zeigen</button>
+    <div class="loesung">
+      Typ: Bedingte Anweisung<br><br>
+      Bedingung (oben): "Kugel vor mir?"<br>
+      Ja-Zweig (links): Sage "Hallo!" - Stoppe<br>
+      Nein-Zweig (rechts): Fahre 10 Schritte weiter<br><br>
+      Im Struktogramm: Bedingung als Uberschrift, darunter zwei Spalten - links "Ja", rechts "Nein", mit den jeweiligen Anweisungen.
+    </div>
+  </div>
+  <div class="aufgabe">
+    <div class="aufgabe-nr">Aufgabe 5 - Typ erkennen</div>
+    <p>Welcher Ablauftyp passt zu welchem Beispiel?</p>
+    <p>A) "Solange es regnet, nimm den Regenschirm mit"<br>
+    B) "Putze dir genau 3 Minuten lang die Zahne"<br>
+    C) "Wenn Hunger - iss etwas, sonst - warte weiter"<br>
+    D) "Steh auf - Fruhstuck machen - Zahne putzen - Schule gehen"</p>
+    <button class="sol-btn" onclick="toggleSol(this)">Losung zeigen</button>
+    <div class="loesung">
+      A) - Bedingte Wiederholung (man weiss nicht wie lange es regnet)<br>
+      B) - Wiederholung mit fester Anzahl (3 Minuten = feste Zeit, bekannt vorher)<br>
+      C) - Bedingte Anweisung (wenn/dann/sonst - zwei verschiedene Wege)<br>
+      D) - Sequenz (nacheinander, keine Wiederholung, keine Bedingung)
+    </div>
+  </div>
+  <div class="aufgabe">
+    <div class="aufgabe-nr">Aufgabe 6 - Bonus</div>
+    <p>Ein Roboter soll 5 Mal ein L zeichnen. Ein L besteht aus: 20 Schritte gehen, 90 Grad drehen, 10 Schritte gehen.</p>
+    <p>Zeichne das Struktogramm. Was fur ein Typ ist das?</p>
+    <button class="sol-btn" onclick="toggleSol(this)">Losung zeigen</button>
+    <div class="loesung">
+      Typ: Wiederholung mit fester Anzahl (5 Mal ist bekannt!)<br><br>
+      Struktogramm:<br>
+      --- wiederhole 5 mal ---<br>
+      | Gehe 20 Schritte |<br>
+      | Drehe 90 Grad nach rechts |<br>
+      | Gehe 10 Schritte |<br>
+      -----------------------<br><br>
+      Die 3 Anweisungen zusammen ergeben das "L". Sie werden 5 Mal wiederholt.
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="tab-quiz" class="section">
+  <div class="score-box">
+    <div style="font-size:13px;color:#666;margin-bottom:4px">Dein Ergebnis</div>
+    <div class="score-big"><span id="sc-r">0</span> / <span id="sc-t">10</span></div>
+    <div style="font-size:13px;color:#666;margin-top:6px" id="sc-msg">Fang an - jede Frage zahlt!</div>
+    <button class="reset-btn" onclick="resetQuiz()">Quiz neu starten</button>
+  </div>
+  <div id="quiz-wrap"></div>
+</div>
+
+</div>
+
+<script>
+var qdata=[
+  {f:"Was ist eine Sequenz?",o:["Eine Wiederholung mit fester Anzahl","Eine Folge von Anweisungen, die nacheinander ausgefuhrt werden","Eine Verzweigung in Ja und Nein","Eine einzelne Anweisung"],r:1,e:"Richtig! Eine Sequenz = Anweisungen nacheinander, von oben nach unten."},
+  {f:"Wann verwendet man eine Wiederholung mit fester Anzahl?",o:["Wenn man nicht weiss, wie oft etwas passiert","Wenn eine Bedingung erfullt sein muss","Wenn man vorher weiss, wie oft etwas wiederholt wird","Wenn zwei verschiedene Anweisungen moglich sind"],r:2,e:"Richtig! Bei fester Anzahl kennt man die Wiederholungszahl vorher - z.B. 'wiederhole 10 mal'."},
+  {f:"Was ist der Unterschied zwischen fester und bedingter Wiederholung?",o:["Es gibt keinen Unterschied","Bei fester Anzahl weiss man vorher wie oft, bei bedingter nicht","Bei bedingter Wiederholung ist die Anzahl immer 10","Bedingte Wiederholung hat immer einen Ja/Nein-Zweig"],r:1,e:"Genau! Feste Anzahl = bekannt vorher. Bedingte Wiederholung = unbekannt, lauft bis eine Bedingung erfullt ist."},
+  {f:"Wie lautet das Schlusselwort fur bedingte Wiederholung?",o:["wiederhole N mal","wenn ... dann ... sonst","wiederhole bis ...","mache immer"],r:2,e:"Richtig! Bei bedingter Wiederholung steht oben: 'wiederhole bis [Bedingung]'."},
+  {f:"Was zeigt ein Struktogramm?",o:["Nur die Variablen eines Programms","Den grafischen Ablauf von Anweisungen","Die Fehler in einem Programm","Die Hardware eines Computers"],r:1,e:"Richtig! Ein Struktogramm zeigt den Ablauf - welche Anweisungen in welcher Reihenfolge ausgefuhrt werden."},
+  {f:"Was ist eine bedingte Anweisung?",o:["Eine Anweisung, die immer ausgefuhrt wird","Eine Anweisung, die je nach Bedingung verschiedene Sequenzen ausfuhrt","Eine Wiederholung mit bekannter Anzahl","Eine Folge von Anweisungen"],r:1,e:"Richtig! Bedingte Anweisung = wenn Bedingung wahr - Ja-Zweig, wenn falsch - Nein-Zweig."},
+  {f:"Ein Roboter soll laufen bis er eine Wand beruhrt. Was ist das?",o:["Sequenz","Wiederholung mit fester Anzahl","Bedingte Anweisung","Bedingte Wiederholung"],r:3,e:"Richtig! Da man nicht weiss wie viele Schritte es braucht, ist es eine bedingte Wiederholung: 'wiederhole bis Wand beruhrt'."},
+  {f:"Welche Anweisung ist NICHT eindeutig?",o:["Gehe 10 Schritte vorwarts","Drehe 90 Grad nach rechts","Mach irgendwas","Schalte den Motor aus"],r:2,e:"Richtig! 'Mach irgendwas' ist nicht eindeutig - ein Computer weiss nicht was er tun soll. Anweisungen mussen immer klar und eindeutig sein!"},
+  {f:"Ein Roboter macht 4 Mal: Gehe 30 Schritte - Drehe 90 Grad. Was zeichnet er?",o:["Ein Dreieck","Ein Quadrat","Ein Funfeck","Einen Kreis"],r:1,e:"Richtig! 4 x 90 Grad = 360 Grad - ein Quadrat! Das ist eine feste Wiederholung (wiederhole 4 mal)."},
+  {f:"Wo steht die Bedingung bei einer bedingten Anweisung im Struktogramm?",o:["Ganz unten","Als Uberschrift oben, mit Ja links und Nein rechts","Ganz links","Es gibt keine Bedingung"],r:1,e:"Richtig! Die Bedingung steht oben als Uberschrift, darunter Ja (links) und Nein (rechts)."}
+];
+var answered=[],correct=0;
+function buildQuiz(){
+  var w=document.getElementById('quiz-wrap');w.innerHTML='';
+  for(var qi=0;qi<qdata.length;qi++){
+    var q=qdata[qi];var d=document.createElement('div');
+    d.className='quiz-q';d.id='qq'+qi;
+    var opts='';
+    for(var oi=0;oi<q.o.length;oi++){
+      opts+='<button class="qopt" onclick="answerQ('+qi+','+oi+')" id="qo'+qi+'x'+oi+'">'+q.o[oi]+'</button>';
+    }
+    d.innerHTML='<p class="frage">'+(qi+1)+'. '+q.f+'</p>'+opts+'<div class="quiz-fb" id="qf'+qi+'">'+q.e+'</div>';
+    w.appendChild(d);
+  }
+  document.getElementById('sc-t').textContent=qdata.length;
+}
+function answerQ(qi,oi){
+  if(answered.indexOf(qi)>=0)return;
+  answered.push(qi);
+  var q=qdata[qi];var ok=oi===q.r;
+  if(ok)correct++;
+  for(var i=0;i<q.o.length;i++){
+    var b=document.getElementById('qo'+qi+'x'+i);
+    b.disabled=true;
+    if(i===q.r)b.classList.add('correct');
+    else if(i===oi&&!ok)b.classList.add('wrong');
+  }
+  var fb=document.getElementById('qf'+qi);
+  fb.classList.add('show');fb.classList.add(ok?'ok':'nok');
+  document.getElementById('sc-r').textContent=correct;
+  var done=answered.length;var total=qdata.length;
+  var msg=done<total?(done+' von '+total+' beantwortet'):
+    correct>=8?'Super! Du bist bereit fur den AKL!':
+    correct>=6?'Gut! Noch ein bisschen uben.':'Nochmal wiederholen - du schaffst das!';
+  document.getElementById('sc-msg').textContent=msg;
+}
+function resetQuiz(){answered=[];correct=0;document.getElementById('sc-r').textContent=0;document.getElementById('sc-msg').textContent='Fang an - jede Frage zahlt!';buildQuiz();}
+function toggleSol(btn){
+  var l=btn.nextElementSibling;
+  l.classList.toggle('show');
+  btn.textContent=l.classList.contains('show')?'Losung verbergen':'Losung zeigen';
+}
+function showTab(name,el){
+  var ss=document.querySelectorAll('.section');for(var i=0;i<ss.length;i++)ss[i].classList.remove('active');
+  var bs=document.querySelectorAll('.tab-btn');for(var i=0;i<bs.length;i++)bs[i].classList.remove('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  el.classList.add('active');
+}
+function updateProg(){
+  var done=0;
+  for(var i=0;i<10;i++){
+    var cb=document.getElementById('c'+i);var ci=document.getElementById('ci-'+i);
+    if(cb&&cb.checked){done++;if(ci)ci.classList.add('done');}
+    else{if(ci)ci.classList.remove('done');}
+  }
+  var pct=Math.round((done/10)*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-text').textContent=done+' von 10 Themen abgehakt';
+}
+function updateCountdown(){
+  var exam=new Date('2026-06-29T08:00:00');var now=new Date();var diff=exam-now;
+  if(diff<=0){document.getElementById('cd-days').textContent='0';document.getElementById('cd-hours').textContent='0';document.getElementById('cd-mins').textContent='0';return;}
+  document.getElementById('cd-days').textContent=Math.floor(diff/86400000);
+  document.getElementById('cd-hours').textContent=Math.floor((diff%86400000)/3600000);
+  document.getElementById('cd-mins').textContent=Math.floor((diff%3600000)/60000);
+}
+buildQuiz();updateCountdown();setInterval(updateCountdown,30000);
+</script>
+</body>
+</html>
